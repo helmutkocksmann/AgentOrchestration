@@ -32,6 +32,19 @@ class TestConfig:
         assert data["key1"] == "value1"
         assert data["key2"] == "value2"
 
+    def test_env_override_coerces_numeric_values(self, monkeypatch):
+        """AO_APP_PORT=8080 should be stored as int, not string."""
+        monkeypatch.setenv("AO_APP_PORT", "8080")
+        monkeypatch.setenv("AO_TIMEOUT", "30.5")
+        monkeypatch.setenv("AO_APP_NAME", "myapp")
+        config = Config()
+        assert config.get("app.port") == 8080
+        assert isinstance(config.get("app.port"), int)
+        assert config.get("timeout") == 30.5
+        assert isinstance(config.get("timeout"), float)
+        assert config.get("app.name") == "myapp"
+        assert isinstance(config.get("app.name"), str)
+
 # 2019-02-01T18:58:35 update
 
 # 2019-07-31T13:45:15 update

@@ -1,0 +1,29 @@
+name: Dependency Review
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate dependency exception manifest
+        run: python scripts/validate_dependency_exceptions.py
+
+      - name: Generate review summary
+        run: python scripts/validate_dependency_exceptions.py --summary /tmp/dep-review-summary.md
+
+      - name: Post review summary
+        if: github.event_name == 'pull_request'
+        run: |
+          cat /tmp/dep-review-summary.md >> $GITHUB_STEP_SUMMARY

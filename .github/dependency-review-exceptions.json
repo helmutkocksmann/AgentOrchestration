@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "description": "Tracked dependency review exception manifest. Each entry records a security override with owner, reason, expiration, and dependency coordinates.",
+  "exceptions": [
+    {
+      "id": "ex-001",
+      "dependency": {
+        "name": "example-vulnerable-lib",
+        "version": "1.2.3",
+        "ecosystem": "pypi"
+      },
+      "owner": "security-team",
+      "reason": "Awaiting patched release from upstream; no safe alternative available. Tracked in JIRA SEC-1234.",
+      "expiration": "2026-07-01T00:00:00Z",
+      "created_at": "2026-05-23T00:00:00Z",
+      "review_decision": "allow_with_exception",
+      "severity": "medium",
+      "cve": "CVE-2026-0001"
+    },
+    {
+      "id": "ex-002",
+      "dependency": {
+        "name": "legacy-compat-pkg",
+        "version": "0.9.1",
+        "ecosystem": "pypi"
+      },
+      "owner": "platform-eng",
+      "reason": "Required for backward compatibility with downstream consumers. Migration plan in progress (PLAT-5678).",
+      "expiration": "2026-09-01T00:00:00Z",
+      "created_at": "2026-05-24T00:00:00Z",
+      "review_decision": "allow_with_exception",
+      "severity": "low",
+      "cve": null
+    }
+  ]
+}
